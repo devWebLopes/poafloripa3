@@ -10,4 +10,4 @@
 - Lag scroll com `requestAnimationFrame` e listener `passive`.
 
 ## Referências
-[../docs/architecture.md](../docs/architecture.md) · [../docs/code-standards.md](../docs/code-standards.md)
+[../docs/architecture.md](../docs/architecture.md) · [../docs/code-standards.md](../docs/code-standards.md) · [../docs/nomenclatura.md](../docs/nomenclatura.md)

@@ -4,7 +4,7 @@
 
 **Skills:** [catalogo-imoveis](../skills/catalogo-imoveis.md), [otimizacao-imagens](../skills/otimizacao-imagens.md), [html-semantico-seo](../skills/html-semantico-seo.md)
 
-**Leitura obrigatória:** `docs/guidelines.md`.
+**Leitura obrigatória:** `docs/guidelines.md`, `docs/nomenclatura.md`.
 
 **Responsabilidades:** extrair imagens base64, converter para WebP, estruturar `data.js`, revisar textos, meta tags e contatos.
 

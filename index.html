@@ -137,6 +137,7 @@
       max-width: 100%;
       object-fit: cover;
       object-position: center 45%;
+      filter: brightness(1.24) saturate(1.08);
       animation: slowKenBurns 24s ease-in-out infinite;
       will-change: transform;
     }
@@ -149,8 +150,8 @@
     /* Véu equilibrado estilo Hero para destacar as fotos de fundo e garantir leitura nos cards com blur */
     .dc-veil {
       background:
-        radial-gradient(circle at 50% 25%, rgba(4, 27, 36, 0.30) 0%, rgba(4, 27, 36, 0.62) 100%),
-        linear-gradient(180deg, rgba(4, 27, 36, 0.58) 0%, rgba(4, 27, 36, 0.36) 45%, rgba(4, 27, 36, 0.68) 100%);
+        radial-gradient(circle at 50% 25%, rgba(4, 27, 36, 0.05) 0%, rgba(4, 27, 36, 0.30) 100%),
+        linear-gradient(180deg, rgba(4, 27, 36, 0.52) 0%, rgba(4, 27, 36, 0.26) 28%, rgba(4, 27, 36, 0.08) 55%, rgba(4, 27, 36, 0.38) 100%);
     }
     /* Molduras Glassmorphism (blur leve, flutuação sutil e hover elegante) */
     .dc-glass-card {
@@ -339,7 +340,7 @@
        Logo original à esquerda + Links tipográficos puros + Telefone direto
        Texto petróleo (#072A36) sobre a barra clara — contraste AA (6,37:1)
        ========================================================================= -->
-  <header id="mainHeader" class="fixed top-0 left-0 right-0 z-40 header-pool-minimal text-white">
+  <header id="mainHeader" data-part="topo" class="fixed top-0 left-0 right-0 z-40 header-pool-minimal text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-6">
 
       <!-- LOGO OFICIAL (D-01): "POA + casinha + FLORIPA" com "IMÓVEIS" branco centralizado (+20% na barra superior) -->
@@ -383,7 +384,7 @@
        Mantendo as fotos em movimento da Ponte de Floripa e Orla de POA +
        Itens flutuantes sutis + As 4 Caixinhas de Pesquisa
        ========================================================================= -->
-  <section class="relative pt-20">
+  <section data-part="hero" class="relative pt-20">
     <div class="relative h-[500px] sm:h-[540px] w-full overflow-hidden bg-pool-abyss">
 
       <!-- Imagem 1: Ponte Hercílio Luz - Florianópolis em movimento -->
@@ -534,7 +535,7 @@
        SEÇÃO "IMÓVEIS SELECIONADOS" (Layout Minimalista idêntico ao Fernanda Sardá:
        Foto limpa sem textos sobrepostos + Cidade/Bairro/Código + Métricas + Valor)
        ========================================================================= -->
-  <main id="imoveisSelecionados" class="max-w-7xl mx-auto px-4 sm:px-8 pt-16 pb-20">
+  <main id="imoveisSelecionados" data-part="vitrine" class="max-w-7xl mx-auto px-4 sm:px-8 pt-16 pb-20">
 
     <!-- Título Minimalista Centralizado / Alinhado -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
@@ -572,7 +573,7 @@
        FAIXA DE CONSULTORIA PERSONALIZADA (Inspirada em fernandasardaimoveis.com.br:
        "Quer encontrar seu próximo imóvel no Rio Grande do Sul ou Santa Catarina?")
        ========================================================================= -->
-  <section class="bg-minimal-offwhite border-y border-minimal-border py-16">
+  <section data-part="consultoria" class="bg-minimal-offwhite border-y border-minimal-border py-16">
     <div class="max-w-4xl mx-auto px-4 sm:px-8 text-center lag-item" data-lag="0.03">
       <h2 class="font-serif text-3xl sm:text-4xl text-minimal-ink font-normal">
         Quer encontrar seu próximo imóvel no Rio Grande do Sul ou Santa Catarina?
@@ -592,7 +593,7 @@
        SEÇÃO "SOBRE NÓS" (Inspirada em "Quem é Fernanda Sardá!"
        + Mantendo os Itens Flutuantes e o Efeito de Scroll Atrasado)
        ========================================================================= -->
-  <section id="quemSomos" class="py-20 sm:py-28 bg-white overflow-hidden">
+  <section id="quemSomos" data-part="sobre" class="py-20 sm:py-28 bg-white overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
@@ -634,7 +635,7 @@
        D-07: texto sempre visível em molduras translúcidas (glassmorphism) com blur,
        efeitos flutuantes e hover. D-08: fundo fotográfico alternado estilo Hero.
        ========================================================================= -->
-  <section id="duasCapitais" aria-labelledby="duasCapitaisTitle" class="relative overflow-hidden bg-pool-abyss border-t border-white/10 py-16 sm:py-20 lg:py-24">
+  <section id="duasCapitais" data-part="duas-capitais" aria-labelledby="duasCapitaisTitle" class="relative overflow-hidden bg-pool-abyss border-t border-white/10 py-16 sm:py-20 lg:py-24">
     <!-- Fundo fotográfico alternado em movimento (POA → Floripa → POA → Floripa) -->
     <div class="dc-photo-band" aria-hidden="true">
       <div class="dc-slide is-active" data-dc-slide data-dc-city="poa" data-dc-motion="a">
@@ -754,7 +755,7 @@
   <!-- =========================================================================
        SEÇÃO "RECEBA NOVIDADES" (Minimalista como em fernandasardaimoveis.com.br)
        ========================================================================= -->
-  <section id="contatoSection" class="bg-minimal-offwhite border-t border-minimal-border py-16">
+  <section id="contatoSection" data-part="newsletter" class="bg-minimal-offwhite border-t border-minimal-border py-16">
     <div class="max-w-5xl mx-auto px-4 sm:px-8">
       <div class="bg-white border border-minimal-border p-6 sm:p-10">
         <div class="max-w-xl">
@@ -795,7 +796,7 @@
   <!-- =========================================================================
        RODAPÉ MINIMALISTA (Estrutura inspirada em fernandasardaimoveis.com.br)
        ========================================================================= -->
-  <footer class="bg-pool-abyss text-white/85 py-14 border-t border-white/10">
+  <footer data-part="rodape" class="bg-pool-abyss text-white/85 py-14 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
 
       <!-- Coluna 1: Marca (logo oficial, mesma do header) -->
@@ -836,7 +837,7 @@
        MODAL DE DETALHES DO IMÓVEL (Mosaico de 5 Fotos e Descrição Completa
        Estilo Auxiliadora Predial, mantendo estética limpa e minimalista)
        ========================================================================= -->
-  <div id="propertyModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/75 backdrop-blur-sm">
+  <div id="propertyModal" data-part="modal-imovel" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/75 backdrop-blur-sm">
     <div class="min-h-screen px-2 sm:px-6 py-6 sm:py-10 flex items-center justify-center">
       <div class="relative w-full max-w-6xl bg-white shadow-2xl border border-minimal-border overflow-hidden">
 
@@ -944,7 +945,7 @@
   <!-- =========================================================================
        DRAWER "EXPLORAR IMÓVEIS DE LUXO" (Acesso rápido ao catálogo completo)
        ========================================================================= -->
-  <div id="catalogDrawer" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm">
+  <div id="catalogDrawer" data-part="drawer-catalogo" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm">
     <div class="min-h-screen flex justify-end">
       <div class="w-full max-w-xl bg-white h-full min-h-screen p-6 sm:p-10 overflow-y-auto shadow-2xl border-l border-minimal-border flex flex-col justify-between">
         <div>
@@ -992,7 +993,7 @@
   <!-- =========================================================================
        MODAL DE ATENDIMENTO / AGENDAMENTO
        ========================================================================= -->
-  <div id="visitModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="visitModal" data-part="modal-atendimento" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-lg shadow-2xl border border-minimal-border p-6 sm:p-8">
       <div class="flex items-center justify-between pb-4 border-b border-minimal-border">
         <div>
@@ -1032,7 +1033,7 @@
   <!-- =========================================================================
        LOGO OFICIAL DO WHATSAPP FLUTUANTE
        ========================================================================= -->
-  <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end">
+  <div data-part="whatsapp" class="fixed bottom-6 right-6 z-40 flex flex-col items-end">
     <div id="waFloatingMenu" class="hidden mb-3 w-72 bg-white shadow-2xl border border-minimal-border overflow-hidden">
       <div class="bg-[#075E54] text-white px-4 py-3 flex items-center justify-between">
         <div>

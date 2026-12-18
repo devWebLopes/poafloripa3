@@ -172,7 +172,7 @@ A calibração de 1,12 e a faixa fotográfica móvel foram substituídas pela so
 ### 8.1 Legibilidade e acessibilidade
 
 - Contraste mínimo WCAG AA: 4,5:1 para corpo e 3:1 para título grande, medido em cada um dos quatro fundos.
-- O véu pode variar por ativo entre 65% e 78%, mas a troca não pode causar pulsação visual forte.
+- O véu pode variar por ativo entre 65% e 78%, mas a troca não pode causar pulsação visual forte. **Atualizado no plano 008 (17/12/2026):** a pedido do cliente, as fotos ficaram mais claras — véu único e mais leve (radial 5%–30%, linear 52% → 26% → 8% → 38%) e realce de brilho/saturação em `.dc-media` (`brightness(1.24)`); o contraste AA segue garantido pelas molduras translúcidas, que mantêm fundo escuro sob os textos.
 - Corpo mínimo de 16 px no mobile; largura recomendada de 50–75 caracteres por linha.
 - Foco visível nos controles; ordem de tabulação previsível; nenhum conteúdo essencial depende da cor ou do movimento.
 - Texto íntegro e selecionável, nunca convertido em imagem.

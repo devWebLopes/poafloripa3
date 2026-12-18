@@ -51,7 +51,7 @@
 4. **Hover elegante** em cards (`.sarda-card`, zoom da imagem).
 5. **Mosaico de 5 fotos** no modal (`.auxiliadora-mosaic`).
 6. **Pulso do WhatsApp** (`.wa-official-pulse`).
-7. **Slideshow editorial estilo Hero com molduras Glassmorphism** (`#duasCapitais`): crossfade de 1100 ms, ciclo de 6,5 s, movimento Ken Burns contínuo (`slowKenBurns`, 24s), pílula flutuante seletora de cidade e textos organizados em 4 blocos com moldura translúcida (`backdrop-filter: blur(12px)`), flutuação contínua (`.dc-float-wrap*`) e elevação no hover (`.dc-glass-card:hover`).
+7. **Slideshow editorial estilo Hero com molduras Glassmorphism** (`#duasCapitais`): crossfade de 1100 ms, ciclo de 6,5 s, movimento Ken Burns contínuo (`slowKenBurns`, 24s), pílula flutuante seletora de cidade e textos organizados em 4 blocos com moldura translúcida (`backdrop-filter: blur(12px)`), flutuação contínua (`.dc-float-wrap*`) e elevação no hover (`.dc-glass-card:hover`). Desde o plano 008 as fotos recebem realce de luz e cor (`.dc-media`: `brightness(1.24) saturate(1.08)`) e o véu (`.dc-veil`) é mais leve no miolo — radial `0.05 → 0.30`, linear `0.52 → 0.26 → 0.08 → 0.38` — mantendo a faixa superior mais densa para a leitura do título.
 
 ## Princípios
 Minimalismo, muito espaço em branco, bordas finas `#EAEAEA`, sombras suaves, sem excesso de cor.

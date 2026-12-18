@@ -4,6 +4,7 @@
 - Semântico (`header`, `main`, `section`, `footer`, `nav`); um único `<h1>`.
 - `lang="pt-BR"`, `title` e `meta description` sempre presentes.
 - IDs únicos e descritivos em elementos interativos; `label for` ligado a cada campo.
+- Áreas raiz do site levam `data-part="codigo-em-minusculas"` conforme `docs/nomenclatura.md`; novas áreas devem receber o atributo e entrar no mapa.
 - Imagens com `alt` descritivo.
 
 ## CSS

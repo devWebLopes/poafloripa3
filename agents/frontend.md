@@ -4,7 +4,7 @@
 
 **Skills:** [html-semantico-seo](../skills/html-semantico-seo.md), [tailwind-design-system](../skills/tailwind-design-system.md), [vanilla-js-modular](../skills/vanilla-js-modular.md)
 
-**Leitura obrigatória:** `docs/design-system.md`, `docs/code-standards.md`.
+**Leitura obrigatória:** `docs/design-system.md`, `docs/code-standards.md`, `docs/nomenclatura.md`.
 
 **Responsabilidades:** extrair CSS/JS do `index.html`, filtros, modais, drawer, efeitos, responsividade, acessibilidade.
 

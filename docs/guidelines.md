@@ -13,8 +13,10 @@
 - Tom: minimalista, sofisticado, inspirado em fernandasardaimoveis.com.br.
 
 ## Fluxo de trabalho
-1. Ler `agents.md` e este diretório.
+1. Ler `agents.md`, este diretório e `docs/nomenclatura.md`.
 2. Escolher agente em `agents/README.md` e um plano em `plans/`.
-3. Alterações pequenas e reversíveis; commits atômicos.
-4. Validar em navegador (desktop + mobile) antes de entregar.
-5. Nunca remover efeitos visuais existentes (Ken Burns, flutuantes, lag scroll, hover) sem pedido.
+3. Citar nos planos, PRDs e solicitações o código da parte afetada (ex.: `DUAS-CAPITAIS.CONTROLES`), conforme `docs/nomenclatura.md`.
+4. Alterações pequenas e reversíveis; commits atômicos.
+5. Partes novas devem ser registradas em `docs/nomenclatura.md` e, se forem áreas raiz em HTML, receber `data-part="codigo-em-minusculas"`.
+6. Validar em navegador (desktop + mobile) antes de entregar.
+7. Nunca remover efeitos visuais existentes (Ken Burns, flutuantes, lag scroll, hover) sem pedido.

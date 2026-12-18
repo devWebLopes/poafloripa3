@@ -21,6 +21,7 @@ Site WEB estático de imóveis de médio/alto padrão **exclusivamente para vend
 | Arquivo | Conteúdo |
 |---|---|
 | [guidelines.md](guidelines.md) | Regras gerais, marca, conteúdo e fluxo de trabalho |
+| [nomenclatura.md](nomenclatura.md) | Nomes oficiais das partes do site (`TOPO`, `HERO.BUSCA`, `VITRINE.CARD`…) e mapa para o código |
 | [architecture.md](architecture.md) | Estrutura atual, alvo e decisões |
 | [code-standards.md](code-standards.md) | Padrões de HTML, CSS, JS e acessibilidade |
 | [design-system.md](design-system.md) | Cores, tipografia, efeitos |
@@ -28,3 +29,4 @@ Site WEB estático de imóveis de médio/alto padrão **exclusivamente para vend
 | [prd-evolucao-producao.md](prd-evolucao-producao.md) | Requisitos para catálogo, CMS, fotos e operação em produção |
 | [prd-alteracoes-site-2026-11-13.md](prd-alteracoes-site-2026-11-13.md) | PRD das alterações solicitadas em 13/11/2026 (marca, cor, filtros, textos e nova seção) |
 | [prd-secao-duas-capitais.md](prd-secao-duas-capitais.md) | PRD do fundo fotográfico alternado, movimento e nova hierarquia da seção “Porto Alegre & Florianópolis” |
+| [status-levantamento-alteracoes-2026-12-17.md](status-levantamento-alteracoes-2026-12-17.md) | Auditoria do que foi implementado no código a partir do levantamento de 13/11/2026 |
