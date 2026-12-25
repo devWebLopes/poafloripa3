@@ -30,3 +30,6 @@ Site WEB estático de imóveis de médio/alto padrão **exclusivamente para vend
 | [prd-alteracoes-site-2026-11-13.md](prd-alteracoes-site-2026-11-13.md) | PRD das alterações solicitadas em 13/11/2026 (marca, cor, filtros, textos e nova seção) |
 | [prd-secao-duas-capitais.md](prd-secao-duas-capitais.md) | PRD do fundo fotográfico alternado, movimento e nova hierarquia da seção “Porto Alegre & Florianópolis” |
 | [status-levantamento-alteracoes-2026-12-17.md](status-levantamento-alteracoes-2026-12-17.md) | Auditoria do que foi implementado no código a partir do levantamento de 13/11/2026 |
+| [prd_painel_admin_imoveis_v2.md](prd_painel_admin_imoveis_v2.md) | PRD v2 do painel administrativo `/admin` com Supabase, MCP e arquitetura multi-agente |
+| [status-painel-admin-2026-12-22.md](status-painel-admin-2026-12-22.md) | Análise de ponto da situação do PRD v2 do painel admin: etapas concluídas, bloqueios e próximos passos |
+| [prd-leads-newsletter-atendimento.md](prd-leads-newsletter-atendimento.md) | PRD de captura de leads (`NEWSLETTER` e `MODAL-ATENDIMENTO`) com persistência no Supabase e listagem em `/admin/leads` |

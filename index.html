@@ -320,6 +320,41 @@
     .mosaic-cell:hover img {
       transform: scale(1.05);
     }
+    /* Mosaico adaptativo para 1, 2, 3, 4, 5 ou mais fotos (5+ preserva o layout assinatura) */
+    .auxiliadora-mosaic[data-photo-count="1"] {
+      grid-template-columns: 1fr;
+      grid-template-rows: 360px;
+    }
+    .auxiliadora-mosaic[data-photo-count="2"] {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 320px;
+    }
+    .auxiliadora-mosaic[data-photo-count="3"] {
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 230px 230px;
+    }
+    .auxiliadora-mosaic[data-photo-count="4"] {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 230px 230px;
+    }
+    @media (max-width: 768px) {
+      .auxiliadora-mosaic[data-photo-count="1"] {
+        grid-template-columns: 1fr;
+        grid-template-rows: 240px;
+      }
+      .auxiliadora-mosaic[data-photo-count="2"] {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px;
+      }
+      .auxiliadora-mosaic[data-photo-count="3"] {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 220px 130px;
+      }
+      .auxiliadora-mosaic[data-photo-count="4"] {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 160px 160px;
+      }
+    }
 
     /* Pulso suave no WhatsApp Flutuante Oficial */
     @keyframes whatsappRipple {
@@ -582,7 +617,7 @@
         Estamos à disposição para te orientar com curadoria e atendimento personalizado.
       </p>
       <div class="mt-7 flex items-center justify-center">
-        <button onclick="openPrivateVisitModal('Consultoria Personalizada — Porto Alegre & Florianópolis')" class="px-7 py-3.5 bg-pool hover:bg-pool-secondary text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors">
+        <button onclick="openPrivateVisitModal('Consultoria Personalizada — Porto Alegre & Florianópolis', 'consultoria')" class="px-7 py-3.5 bg-pool hover:bg-pool-secondary text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors">
           Falar com Especialista
         </button>
       </div>
@@ -769,25 +804,41 @@
 
         <form onsubmit="submitNewsletter(event)" class="mt-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
           <div class="sm:col-span-4">
-            <label class="block text-[11px] text-minimal-muted mb-1">Nome completo</label>
-            <input type="text" required placeholder="Seu nome" class="w-full h-11 px-3.5 bg-minimal-offwhite border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
+            <label for="newsletterNameInput" class="block text-[11px] text-minimal-muted mb-1">Nome completo</label>
+            <input id="newsletterNameInput" name="nome" type="text" required placeholder="Seu nome" autocomplete="name" class="w-full h-11 px-3.5 bg-minimal-offwhite border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
           </div>
           <div class="sm:col-span-4">
-            <label class="block text-[11px] text-minimal-muted mb-1">E-mail</label>
-            <input type="email" required placeholder="seu@email.com" class="w-full h-11 px-3.5 bg-minimal-offwhite border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
+            <label for="newsletterEmailInput" class="block text-[11px] text-minimal-muted mb-1">E-mail</label>
+            <input id="newsletterEmailInput" name="email" type="email" required placeholder="seu@email.com" autocomplete="email" class="w-full h-11 px-3.5 bg-minimal-offwhite border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-[11px] text-minimal-muted mb-1">Telefone</label>
-            <input type="tel" required placeholder="(00) 00000-0000" class="w-full h-11 px-3.5 bg-minimal-offwhite border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
+            <label for="newsletterPhoneInput" class="block text-[11px] text-minimal-muted mb-1">Telefone</label>
+            <input id="newsletterPhoneInput" name="telefone" type="tel" required placeholder="(00) 00000-0000" autocomplete="tel" class="w-full h-11 px-3.5 bg-minimal-offwhite border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
           </div>
           <div class="sm:col-span-2">
-            <button type="submit" class="w-full h-11 bg-pool-secondary hover:bg-pool-deep text-white text-xs uppercase tracking-[0.16em] font-semibold transition-colors">
+            <button id="newsletterSubmitBtn" type="submit" class="w-full h-11 bg-pool-secondary hover:bg-pool-deep text-white text-xs uppercase tracking-[0.16em] font-semibold transition-colors disabled:opacity-60 disabled:cursor-wait">
               Cadastrar-se
             </button>
+          </div>
+
+          <!-- Honeypot anti-spam (invisível para humanos) -->
+          <div class="absolute -left-[9999px] -top-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+            <label for="newsletterHpInput">Não preencha este campo</label>
+            <input id="newsletterHpInput" name="lead_hp" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="sm:col-span-12">
+            <label class="flex items-start gap-2.5 text-xs text-minimal-muted font-light leading-relaxed cursor-pointer">
+              <input id="newsletterConsentInput" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-pool-secondary" />
+              <span>Autorizo o contato para receber a curadoria de imóveis selecionados por e-mail e WhatsApp. Você pode solicitar a remoção a qualquer momento.</span>
+            </label>
           </div>
         </form>
         <p id="newsletterFeedback" class="hidden mt-3 text-xs text-pool-secondary font-medium">
           Cadastro realizado com sucesso. Você receberá nossa curadoria exclusiva.
+        </p>
+        <p id="newsletterError" class="hidden mt-3 text-xs text-red-600 font-medium" role="alert">
+          Não foi possível enviar agora. Tente novamente em instantes.
         </p>
       </div>
     </div>
@@ -819,9 +870,9 @@
       <div class="md:col-span-3 space-y-2 text-xs">
         <p class="uppercase tracking-[0.18em] text-pool font-semibold mb-3">Veja também</p>
         <ul class="space-y-2 text-white/75">
-          <li><button onclick="openPrivateVisitModal('Cadastrar meu imóvel para venda')" class="hover:text-white transition-colors">Cadastre seu imóvel</button></li>
-          <li><button onclick="openPrivateVisitModal('Encomendar busca personalizada de imóvel')" class="hover:text-white transition-colors">Encomende seu imóvel</button></li>
-          <li><button onclick="openPrivateVisitModal('Fale conosco — Atendimento Geral')" class="hover:text-white transition-colors">Fale conosco</button></li>
+          <li><button onclick="openPrivateVisitModal('Cadastrar meu imóvel para venda', 'rodape-cadastre')" class="hover:text-white transition-colors">Cadastre seu imóvel</button></li>
+          <li><button onclick="openPrivateVisitModal('Encomendar busca personalizada de imóvel', 'rodape-encomende')" class="hover:text-white transition-colors">Encomende seu imóvel</button></li>
+          <li><button onclick="openPrivateVisitModal('Fale conosco — Atendimento Geral', 'rodape-contato')" class="hover:text-white transition-colors">Fale conosco</button></li>
         </ul>
       </div>
 
@@ -865,9 +916,13 @@
 
           <!-- Lightbox de Foto Ampliada -->
           <div id="activePhotoViewer" class="hidden mt-4 bg-pool-abyss p-3 text-white">
-            <div class="flex items-center justify-between px-2 pb-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-2">
               <span id="activePhotoCaption" class="text-xs text-white/80">Foto 1 de 5</span>
-              <button onclick="hideActivePhotoViewer()" class="text-xs uppercase tracking-[0.14em] text-pool hover:underline">Fechar ampliação</button>
+              <div class="flex items-center gap-2">
+                <button type="button" id="activePhotoPrev" onclick="stepActivePhoto(-1)" class="text-xs uppercase tracking-[0.14em] text-white/85 hover:text-white border border-white/25 px-2.5 py-1">Anterior</button>
+                <button type="button" id="activePhotoNext" onclick="stepActivePhoto(1)" class="text-xs uppercase tracking-[0.14em] text-white/85 hover:text-white border border-white/25 px-2.5 py-1">Próxima</button>
+                <button type="button" onclick="hideActivePhotoViewer()" class="text-xs uppercase tracking-[0.14em] text-pool hover:underline">Fechar ampliação</button>
+              </div>
             </div>
             <img id="activePhotoImg" src="" alt="Foto ampliada" class="w-full max-h-[480px] object-cover" />
           </div>
@@ -909,11 +964,11 @@
                 <p id="modalPrice" class="font-serif text-3xl sm:text-4xl text-minimal-ink font-semibold mt-1"></p>
 
                 <div class="mt-5 pt-5 border-t border-minimal-border space-y-2.5 text-xs text-minimal-muted">
-                  <div class="flex justify-between">
+                  <div id="modalCondoRow" class="flex justify-between">
                     <span>Condomínio</span>
                     <strong id="modalCondo" class="text-minimal-ink font-medium"></strong>
                   </div>
-                  <div class="flex justify-between">
+                  <div id="modalIptuRow" class="flex justify-between">
                     <span>IPTU</span>
                     <strong id="modalIptu" class="text-minimal-ink font-medium"></strong>
                   </div>
@@ -1007,25 +1062,33 @@
 
       <form onsubmit="submitPrivateVisit(event)" class="mt-5 space-y-4">
         <div>
-          <label class="block text-[11px] text-minimal-muted mb-1">Assunto / Imóvel</label>
+          <label for="visitSubjectInput" class="block text-[11px] text-minimal-muted mb-1">Assunto / Imóvel</label>
           <input id="visitSubjectInput" type="text" readonly class="w-full px-3.5 py-2.5 bg-minimal-offwhite border border-minimal-border text-xs font-medium text-minimal-ink" />
         </div>
+        <input type="hidden" id="visitOrigemInput" value="site" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-[11px] text-minimal-muted mb-1">Nome completo</label>
-            <input id="visitNameInput" type="text" required placeholder="Seu nome" class="w-full px-3.5 py-2.5 border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
+            <label for="visitNameInput" class="block text-[11px] text-minimal-muted mb-1">Nome completo</label>
+            <input id="visitNameInput" name="nome" type="text" required placeholder="Seu nome" autocomplete="name" class="w-full px-3.5 py-2.5 border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
           </div>
           <div>
-            <label class="block text-[11px] text-minimal-muted mb-1">Telefone / WhatsApp</label>
-            <input id="visitPhoneInput" type="tel" required placeholder="(51) 99999-9999" class="w-full px-3.5 py-2.5 border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
+            <label for="visitPhoneInput" class="block text-[11px] text-minimal-muted mb-1">Telefone / WhatsApp</label>
+            <input id="visitPhoneInput" name="telefone" type="tel" required placeholder="(51) 99999-9999" autocomplete="tel" class="w-full px-3.5 py-2.5 border border-minimal-border text-sm text-minimal-ink focus:outline-none focus:border-pool" />
           </div>
         </div>
-        <button type="submit" class="w-full py-3.5 bg-pool hover:bg-pool-secondary text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors">
+        <div class="absolute -left-[9999px] -top-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+          <label for="visitHpInput">Não preencha este campo</label>
+          <input id="visitHpInput" name="lead_hp" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <button id="visitSubmitBtn" type="submit" class="w-full py-3.5 bg-pool hover:bg-pool-secondary text-white text-xs uppercase tracking-[0.18em] font-semibold transition-colors disabled:opacity-60 disabled:cursor-wait">
           Enviar Solicitação
         </button>
       </form>
       <p id="visitSuccessFeedback" class="hidden mt-4 p-3 bg-pool-light text-pool-deep text-xs border border-pool/30">
         Solicitação enviada. Retornaremos o contato em instantes.
+      </p>
+      <p id="visitErrorFeedback" class="hidden mt-4 p-3 bg-red-50 text-red-700 text-xs border border-red-200" role="alert">
+        Não foi possível enviar agora. Tente novamente em instantes.
       </p>
     </div>
   </div>
@@ -1326,17 +1389,240 @@
       }
     ];
 
+    let catalogProperties = [];
     let currentModalProperty = null;
+    let currentLightboxIndex = 0;
     let currentHeroIndex = 0;
+    let retryPropertiesHandler = null;
+    let escapeHtmlData = (value) => {
+      if (value === null || value === undefined) return '';
+      return String(value).replace(/[&<>"'`]/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+        '`': '&#96;'
+      }[char]));
+    };
+
+    function escapeData(value) {
+      return escapeHtmlData(value);
+    }
+
+    function escapeJsArg(value) {
+      return escapeData(JSON.stringify(String(value ?? '')));
+    }
+
+    function normalizeLegacyProperty(prop) {
+      const gallery = Array.isArray(prop.gallery)
+        ? prop.gallery.map((item) => ({
+            src: String(item?.src ?? ''),
+            caption: String(item?.caption ?? '')
+          })).filter((item) => item.src)
+        : [];
+      return {
+        id: String(prop.id ?? ''),
+        codigo: String(prop.id ?? ''),
+        type: String(prop.type ?? ''),
+        city: String(prop.city ?? ''),
+        state: String(prop.state ?? ''),
+        neighborhood: String(prop.neighborhood ?? ''),
+        title: String(prop.title ?? ''),
+        price: Number(prop.price) || 0,
+        condo: prop.condo ? String(prop.condo) : '',
+        iptu: prop.iptu ? String(prop.iptu) : '',
+        totalArea: prop.totalArea ?? null,
+        area: Number(prop.area) || 0,
+        bedrooms: Number(prop.bedrooms) || 0,
+        suites: Number(prop.suites) || 0,
+        banheiros: Number(prop.banheiros) || 0,
+        parking: Number(prop.parking) || 0,
+        status: String(prop.status ?? 'disponivel'),
+        destaque: Boolean(prop.destaque),
+        createdOrder: Number(prop.createdOrder) || 0,
+        createdAt: prop.created_at ? String(prop.created_at) : null,
+        mainImage: String(prop.mainImage ?? gallery[0]?.src ?? ''),
+        gallery,
+        description: Array.isArray(prop.description) ? prop.description.map(String) : [],
+        features: Array.isArray(prop.features) ? prop.features.map(String) : []
+      };
+    }
+
+    function normalizeSupabaseProperty(row, index) {
+      const images = Array.isArray(row?.imagens) ? row.imagens : [];
+      const gallery = images.map((item) => {
+        if (typeof item === 'string') return { src: item.trim(), caption: '' };
+        return {
+          src: String(item?.url ?? '').trim(),
+          caption: String(item?.caption ?? '').trim()
+        };
+      }).filter((item) => item.src);
+      const rawTotalArea = row?.area_total;
+      const hasTotalArea = rawTotalArea !== null && rawTotalArea !== undefined && rawTotalArea !== '' && Number(rawTotalArea) > 0;
+      return {
+        id: String(row?.id ?? row?.codigo ?? ''),
+        codigo: String(row?.codigo ?? ''),
+        type: String(row?.tipo ?? ''),
+        city: String(row?.cidade ?? ''),
+        state: String(row?.uf ?? ''),
+        neighborhood: String(row?.bairro ?? ''),
+        title: String(row?.titulo ?? ''),
+        price: Number(row?.preco) || 0,
+        condo: row?.condominio ? String(row.condominio) : '',
+        iptu: row?.iptu ? String(row.iptu) : '',
+        totalArea: hasTotalArea ? Number(rawTotalArea) : null,
+        area: Number(row?.area) || 0,
+        bedrooms: Number(row?.dormitorios) || 0,
+        suites: Number(row?.suites) || 0,
+        banheiros: Number(row?.banheiros) || 0,
+        parking: Number(row?.vagas) || 0,
+        status: String(row?.status ?? 'disponivel'),
+        destaque: Boolean(row?.destaque),
+        createdOrder: 0,
+        createdAt: row?.created_at ? String(row.created_at) : null,
+        mainImage: String(gallery[0]?.src ?? ''),
+        gallery,
+        description: String(row?.descricao ?? '')
+          .split(/\r?\n\s*\r?\n/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean),
+        features: Array.isArray(row?.diferenciais)
+          ? row.diferenciais.map((item) => String(item ?? '').trim()).filter(Boolean)
+          : [],
+        _recentRank: index
+      };
+    }
 
     function formatCurrencyBRL(value) {
       return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    }
+
+    function updateCityCounters() {
+      const total = catalogProperties.length;
+      const poa = catalogProperties.filter((p) => p.city === 'Porto Alegre').length;
+      const floripa = catalogProperties.filter((p) => p.city === 'Florianópolis').length;
+      const btnTodos = document.getElementById('cityQuickTodos');
+      const btnPoa = document.getElementById('cityQuickPoa');
+      const btnFloripa = document.getElementById('cityQuickFloripa');
+      if (btnTodos) btnTodos.textContent = `Todos (${total})`;
+      if (btnPoa) btnPoa.textContent = `Porto Alegre (${poa})`;
+      if (btnFloripa) btnFloripa.textContent = `Florianópolis (${floripa})`;
+    }
+
+    function renderPropertiesSkeleton() {
+      const grid = document.getElementById('propertiesGrid');
+      if (!grid) return;
+      grid.setAttribute('aria-busy', 'true');
+      grid.innerHTML = Array.from({ length: 3 }).map(() => `
+        <article class="sarda-card flex flex-col justify-between animate-pulse motion-reduce:animate-none pointer-events-none" aria-hidden="true">
+          <div>
+            <div class="relative h-64 sm:h-72 overflow-hidden bg-minimal-offwhite">
+              <div class="w-full h-full bg-minimal-border"></div>
+            </div>
+            <div class="p-6 pb-4">
+              <div class="flex items-center justify-between gap-3">
+                <span class="block h-3 w-28 bg-minimal-border"></span>
+                <span class="block h-3 w-32 bg-minimal-border"></span>
+              </div>
+              <div class="mt-4 pt-3 border-t border-minimal-border flex flex-wrap gap-2">
+                <span class="block h-2.5 w-14 bg-minimal-border"></span>
+                <span class="block h-2.5 w-16 bg-minimal-border"></span>
+                <span class="block h-2.5 w-12 bg-minimal-border"></span>
+              </div>
+              <div class="mt-4 block h-8 w-40 bg-minimal-border"></div>
+              <div class="mt-3 space-y-2">
+                <span class="block h-3 w-full bg-minimal-border"></span>
+                <span class="block h-3 w-3/4 bg-minimal-border"></span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 border-t border-minimal-border flex items-center justify-between">
+            <span class="block h-2.5 w-20 bg-minimal-border"></span>
+            <span class="block h-2.5 w-28 bg-minimal-border"></span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPropertiesError() {
+      const grid = document.getElementById('propertiesGrid');
+      if (!grid) return;
+      grid.removeAttribute('aria-busy');
+      grid.innerHTML = `
+        <div class="col-span-full bg-minimal-offwhite border border-minimal-border p-12 text-center">
+          <p class="font-serif text-2xl text-minimal-ink">Não foi possível carregar os imóveis no momento.</p>
+          <button type="button" onclick="retryPublicProperties()" class="mt-5 px-6 py-2.5 bg-pool hover:bg-pool-secondary text-white text-xs uppercase tracking-[0.16em] font-semibold transition-colors">
+            Tentar novamente
+          </button>
+        </div>
+      `;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function setCatalogFromLegacy() {
+      catalogProperties = PROPERTIES.map(normalizeLegacyProperty)
+        .sort((a, b) => b.createdOrder - a.createdOrder)
+        .map((item, index) => ({ ...item, _recentRank: index }));
+      updateCityCounters();
+      applySearchFilters(false);
+      populateCatalogDrawer();
+    }
+
+    function setCatalogFromSupabase(rows) {
+      catalogProperties = (Array.isArray(rows) ? rows : []).map((row, index) => normalizeSupabaseProperty(row, index));
+      updateCityCounters();
+      applySearchFilters(false);
+      populateCatalogDrawer();
+    }
+
+    function showPropertiesLoading() {
+      catalogProperties = [];
+      updateCityCounters();
+      renderPropertiesSkeleton();
+    }
+
+    function showPropertiesError() {
+      catalogProperties = [];
+      updateCityCounters();
+      renderPropertiesError();
+    }
+
+    function retryPublicProperties() {
+      if (typeof retryPropertiesHandler === 'function') {
+        retryPropertiesHandler();
+      }
+    }
+
+    window.__imoveisPublicBridge = {
+      setEscapeHtml(fn) {
+        if (typeof fn === 'function') escapeHtmlData = fn;
+      },
+      setRetryHandler(fn) {
+        if (typeof fn === 'function') retryPropertiesHandler = fn;
+      },
+      showLoading: showPropertiesLoading,
+      showError: showPropertiesError,
+      loadFallback: setCatalogFromLegacy,
+      setSupabaseData: setCatalogFromSupabase
+    };
+
+    function getStatusBadgeMarkup(status) {
+      if (status === 'reservado') {
+        return '<span class="px-2 py-0.5 border border-minimal-border bg-pool-light text-pool-deep tracking-[0.14em]">Reservado</span>';
+      }
+      if (status === 'vendido') {
+        return '<span class="px-2 py-0.5 border border-minimal-border bg-minimal-offwhite text-minimal-muted tracking-[0.14em]">Vendido</span>';
+      }
+      return '';
     }
 
     // Renderização dos Cards de Imóveis na estrutura minimalista exata da Fernanda Sardá:
     // Foto limpa sem texto sobreposto -> Cidade / Bairro / Código / Categoria -> Métricas (m² total, m² priv, dorms, suítes, vagas) -> Valor -> Título
     function renderProperties(list) {
       const grid = document.getElementById('propertiesGrid');
+      if (!grid) return;
+      grid.removeAttribute('aria-busy');
 
       if (list.length === 0) {
         grid.innerHTML = `
@@ -1347,35 +1633,54 @@
             </button>
           </div>
         `;
+        if (window.lucide) lucide.createIcons();
         return;
       }
 
-      grid.innerHTML = list.map((prop) => `
-        <article onclick="openPropertyModal('${prop.id}')" class="sarda-card cursor-pointer flex flex-col justify-between group">
+      grid.innerHTML = list.map((prop) => {
+        const title = escapeData(prop.title);
+        const neighborhood = escapeData(prop.neighborhood);
+        const city = escapeData(prop.city);
+        const type = escapeData(prop.type);
+        const code = escapeData(prop.codigo || prop.id);
+        const photoCount = Array.isArray(prop.gallery) ? prop.gallery.length : 0;
+        const detailsLabel = photoCount > 0
+          ? `Ver detalhes e ${photoCount} ${photoCount === 1 ? 'foto' : 'fotos'} →`
+          : 'Ver detalhes →';
+        const statusBadge = getStatusBadgeMarkup(prop.status);
+        const hasTotalArea = prop.totalArea !== null && prop.totalArea !== undefined && prop.totalArea !== '' && Number(prop.totalArea) > 0;
+        const totalAreaSpec = hasTotalArea
+          ? `<span>${escapeData(prop.totalArea)}m² total</span>
+             <span class="text-minimal-border">•</span>`
+          : '';
+        const coverMarkup = prop.mainImage
+          ? `<img src="${escapeData(prop.mainImage)}" alt="${title}" loading="lazy" decoding="async" class="w-full h-full object-cover sarda-card-img" />`
+          : `<div class="w-full h-full flex items-center justify-center text-[11px] uppercase tracking-[0.16em] text-minimal-muted">Sem foto</div>`;
+        return `
+        <article onclick="openPropertyModal(${escapeJsArg(prop.id)})" class="sarda-card cursor-pointer flex flex-col justify-between group">
           <div>
             <!-- Fotografia Pura (Sem poluição de textos em cima da foto, como em fernandasardaimoveis.com.br) -->
             <div class="relative h-64 sm:h-72 overflow-hidden bg-minimal-offwhite">
-              <img src="${prop.mainImage}" alt="${prop.title}" class="w-full h-full object-cover sarda-card-img" />
+              ${coverMarkup}
             </div>
 
             <!-- Metadados Superiores: Cidade • Bairro | Código • Tipo -->
             <div class="p-6 pb-4">
               <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-minimal-muted">
-                <span>${prop.city} • <strong class="font-medium text-minimal-ink">${prop.neighborhood}</strong></span>
-                <span class="text-pool-secondary font-medium">Cód. ${prop.id} • ${prop.type}</span>
+                <span>${city} • <strong class="font-medium text-minimal-ink">${neighborhood}</strong></span>
+                <span class="text-pool-secondary font-medium">Cód. ${code} • ${type}</span>
               </div>
 
               <!-- Linha Minimalista de Especificações (m² total, m² privativo, dorms, suítes, vagas) -->
               <div class="mt-3 pt-3 border-t border-minimal-border flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-minimal-muted">
-                <span>${prop.totalArea}m² total</span>
+                ${totalAreaSpec}
+                <span><strong class="font-medium text-minimal-ink">${escapeData(prop.area)}m²</strong> priv.</span>
                 <span class="text-minimal-border">•</span>
-                <span><strong class="font-medium text-minimal-ink">${prop.area}m²</strong> priv.</span>
+                <span>${escapeData(prop.bedrooms)} dorms</span>
                 <span class="text-minimal-border">•</span>
-                <span>${prop.bedrooms} dorms</span>
+                <span>${escapeData(prop.suites)} suítes</span>
                 <span class="text-minimal-border">•</span>
-                <span>${prop.suites} suítes</span>
-                <span class="text-minimal-border">•</span>
-                <span>${prop.parking} vagas</span>
+                <span>${escapeData(prop.parking)} vagas</span>
               </div>
 
               <!-- Preço em Destaque Sóbrio -->
@@ -1387,18 +1692,22 @@
 
               <!-- Título Descritivo Limpo -->
               <h3 class="mt-2 text-sm sm:text-[15px] text-minimal-muted group-hover:text-pool-secondary transition-colors font-normal leading-snug">
-                ${prop.title}
+                ${title}
               </h3>
             </div>
           </div>
 
           <!-- Rodapé Discreto -->
-          <div class="px-6 py-3.5 border-t border-minimal-border flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-minimal-muted group-hover:text-pool-secondary transition-colors">
-            <span>Venda Exclusiva</span>
-            <span>Ver detalhes e 5 fotos →</span>
+          <div class="px-6 py-3.5 border-t border-minimal-border flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.16em] text-minimal-muted group-hover:text-pool-secondary transition-colors">
+            <span class="flex items-center gap-2">
+              <span>Venda Exclusiva</span>
+              ${statusBadge}
+            </span>
+            <span class="text-right">${detailsLabel}</span>
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
 
       if (window.lucide) lucide.createIcons();
     }
@@ -1429,7 +1738,7 @@
         resetAllFilters();
         return;
       }
-      const filtered = PROPERTIES.filter((p) => p.id.includes(codeVal));
+      const filtered = catalogProperties.filter((p) => String(p.codigo || p.id).includes(codeVal) || String(p.id).includes(codeVal));
       renderProperties(filtered);
       document.getElementById('imoveisSelecionados').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -1440,7 +1749,7 @@
       const locVal = document.getElementById('filterLocation').value;
       const sortVal = document.getElementById('filterSort').value;
 
-      let filtered = PROPERTIES.filter((p) => {
+      let filtered = catalogProperties.filter((p) => {
         const matchType = typeVal === 'todos' || p.type === typeVal;
         const matchLoc = locVal === 'todos' || p.city === locVal;
         return matchType && matchLoc;
@@ -1451,7 +1760,7 @@
       } else if (sortVal === 'maior_valor') {
         filtered.sort((a, b) => b.price - a.price);
       } else {
-        filtered.sort((a, b) => b.createdOrder - a.createdOrder);
+        filtered.sort((a, b) => (a._recentRank ?? 0) - (b._recentRank ?? 0));
       }
 
       updateQuickCityButtons(locVal);
@@ -1633,71 +1942,104 @@
       schedule();
     })();
 
-    // Modal de Detalhes (Mosaico 5 Fotos Estilo Auxiliadora Predial)
+    // Modal de Detalhes (Mosaico adaptativo para 1..N fotos, estilo Auxiliadora Predial)
     function openPropertyModal(propId) {
-      const prop = PROPERTIES.find((p) => p.id === propId);
+      const prop = catalogProperties.find((p) => p.id === propId || p.codigo === propId);
       if (!prop) return;
       currentModalProperty = prop;
+      currentLightboxIndex = 0;
 
-      document.getElementById('modalRefCode').textContent = `Cód. ${prop.id}`;
-      document.getElementById('modalCodeSide').textContent = prop.id;
+      const codeLabel = prop.codigo || prop.id;
+      document.getElementById('modalRefCode').textContent = `Cód. ${codeLabel}`;
+      document.getElementById('modalCodeSide').textContent = codeLabel;
       document.getElementById('modalCityBadge').textContent = `${prop.city} • ${prop.neighborhood}`;
       document.getElementById('modalTitle').textContent = prop.title;
       document.getElementById('modalAddress').textContent = `${prop.neighborhood}, ${prop.city} — ${prop.state}`;
       document.getElementById('modalPrice').textContent = formatCurrencyBRL(prop.price);
-      document.getElementById('modalCondo').textContent = prop.condo;
-      document.getElementById('modalIptu').textContent = prop.iptu;
+
+      const condoText = String(prop.condo ?? '').trim();
+      const iptuText = String(prop.iptu ?? '').trim();
+      document.getElementById('modalCondo').textContent = condoText;
+      document.getElementById('modalIptu').textContent = iptuText;
+      const condoRow = document.getElementById('modalCondoRow');
+      const iptuRow = document.getElementById('modalIptuRow');
+      if (condoRow) condoRow.classList.toggle('hidden', !condoText);
+      if (iptuRow) iptuRow.classList.toggle('hidden', !iptuText);
 
       const mosaic = document.getElementById('modalPhotoMosaic');
-      mosaic.innerHTML = prop.gallery.map((imgObj, idx) => `
-        <div onclick="showActivePhoto(${idx})" class="mosaic-cell ${idx === 0 ? 'mosaic-main md:row-span-2' : ''}">
-          <img src="${imgObj.src}" alt="${imgObj.caption}" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
-          <span class="absolute bottom-2.5 left-3 right-3 text-[11px] text-white font-normal truncate">
-            ${idx + 1}. ${imgObj.caption}
-          </span>
-        </div>
-      `).join('');
+      const gallery = Array.isArray(prop.gallery) ? prop.gallery : [];
+      const photoCount = gallery.length;
+      const cappedCount = Math.min(photoCount, 5);
+      if (photoCount === 0) {
+        mosaic.setAttribute('data-photo-count', '1');
+        mosaic.innerHTML = `
+          <div class="mosaic-cell flex items-center justify-center cursor-default">
+            <span class="text-xs uppercase tracking-[0.16em] text-white/70">Sem fotos disponíveis</span>
+          </div>
+        `;
+      } else {
+        mosaic.setAttribute('data-photo-count', String(cappedCount));
+        const mainClass = (cappedCount === 3 || cappedCount >= 5) ? 'mosaic-main md:row-span-2' : '';
+        mosaic.innerHTML = gallery.slice(0, 5).map((imgObj, idx) => {
+          const caption = String(imgObj.caption ?? '').trim() || prop.title;
+          const safeCaption = escapeData(caption);
+          const safeSrc = escapeData(imgObj.src);
+          const isMoreOverlay = idx === 4 && photoCount > 5;
+          const extraCount = photoCount - 5;
+          const overlayMarkup = isMoreOverlay
+            ? `<div class="absolute inset-0 bg-pool-abyss/70 flex items-center justify-center">
+                 <span class="font-serif text-2xl sm:text-3xl text-white">+${extraCount} ${extraCount === 1 ? 'foto' : 'fotos'}</span>
+               </div>`
+            : `<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>`;
+          const captionMarkup = isMoreOverlay
+            ? ''
+            : `<span class="absolute bottom-2.5 left-3 right-3 text-[11px] text-white font-normal truncate">${idx + 1}. ${safeCaption}</span>`;
+          return `
+            <div onclick="showActivePhoto(${idx})" class="mosaic-cell ${idx === 0 ? mainClass : ''}">
+              <img src="${safeSrc}" alt="${safeCaption}" loading="lazy" decoding="async" />
+              ${overlayMarkup}
+              ${captionMarkup}
+            </div>
+          `;
+        }).join('');
+      }
 
       hideActivePhotoViewer();
 
-      document.getElementById('modalSpecsBar').innerHTML = `
+      const specs = [];
+      const hasTotalArea = prop.totalArea !== null && prop.totalArea !== undefined && prop.totalArea !== '' && Number(prop.totalArea) > 0;
+      if (hasTotalArea) specs.push({ label: 'Área Total', value: `${prop.totalArea} m²` });
+      specs.push({ label: 'Área Privativa', value: `${prop.area} m²` });
+      specs.push({ label: 'Dormitórios', value: `${prop.bedrooms} dorms` });
+      specs.push({ label: 'Suítes', value: `${prop.suites} suítes` });
+      if (Number(prop.banheiros) > 0) {
+        specs.push({ label: 'Banheiros', value: `${prop.banheiros} ${Number(prop.banheiros) === 1 ? 'banheiro' : 'banheiros'}` });
+      }
+      specs.push({ label: 'Garagem', value: `${prop.parking} vagas` });
+      const specsBar = document.getElementById('modalSpecsBar');
+      const specsColsClass = specs.length <= 4 ? 'sm:grid-cols-4' : (specs.length === 5 ? 'sm:grid-cols-5' : 'sm:grid-cols-6');
+      specsBar.className = `mt-6 grid grid-cols-2 ${specsColsClass} gap-4 py-4 px-5 bg-minimal-offwhite border border-minimal-border`;
+      specsBar.innerHTML = specs.map((spec) => `
         <div>
-          <span class="block text-[10px] uppercase tracking-[0.16em] text-minimal-muted">Área Total</span>
-          <strong class="font-serif text-xl text-minimal-ink">${prop.totalArea} m²</strong>
+          <span class="block text-[10px] uppercase tracking-[0.16em] text-minimal-muted">${escapeData(spec.label)}</span>
+          <strong class="font-serif text-xl text-minimal-ink">${escapeData(spec.value)}</strong>
         </div>
-        <div>
-          <span class="block text-[10px] uppercase tracking-[0.16em] text-minimal-muted">Área Privativa</span>
-          <strong class="font-serif text-xl text-minimal-ink">${prop.area} m²</strong>
-        </div>
-        <div>
-          <span class="block text-[10px] uppercase tracking-[0.16em] text-minimal-muted">Dormitórios</span>
-          <strong class="font-serif text-xl text-minimal-ink">${prop.bedrooms} dorms</strong>
-        </div>
-        <div>
-          <span class="block text-[10px] uppercase tracking-[0.16em] text-minimal-muted">Suítes</span>
-          <strong class="font-serif text-xl text-minimal-ink">${prop.suites} suítes</strong>
-        </div>
-        <div>
-          <span class="block text-[10px] uppercase tracking-[0.16em] text-minimal-muted">Garagem</span>
-          <strong class="font-serif text-xl text-minimal-ink">${prop.parking} vagas</strong>
-        </div>
-      `;
+      `).join('');
 
       document.getElementById('modalDescription').innerHTML = prop.description
-        .map((paragraph) => `<p>${paragraph}</p>`)
+        .map((paragraph) => `<p>${escapeData(paragraph)}</p>`)
         .join('');
 
       document.getElementById('modalFeatures').innerHTML = prop.features
         .map((feat) => `
           <div class="flex items-center gap-2.5 text-xs sm:text-sm text-minimal-ink py-1">
             <span class="w-1.5 h-1.5 rounded-full bg-pool flex-shrink-0"></span>
-            <span>${feat}</span>
+            <span>${escapeData(feat)}</span>
           </div>
         `).join('');
 
       const phone = prop.city === 'Porto Alegre' ? '5551999990149' : '5548999990240';
-      const msg = encodeURIComponent(`Olá, gostaria de informações sobre o imóvel Cód. ${prop.id} (${prop.title} — ${formatCurrencyBRL(prop.price)}).`);
+      const msg = encodeURIComponent(`Olá, gostaria de informações sobre o imóvel Cód. ${codeLabel} (${prop.title} — ${formatCurrencyBRL(prop.price)}).`);
       document.getElementById('modalWhatsappBtn').href = `https://wa.me/${phone}?text=${msg}`;
 
       document.getElementById('propertyModal').classList.remove('hidden');
@@ -1707,11 +2049,29 @@
 
     function showActivePhoto(idx) {
       if (!currentModalProperty) return;
-      const photo = currentModalProperty.gallery[idx];
-      if (!photo) return;
-      document.getElementById('activePhotoImg').src = photo.src;
-      document.getElementById('activePhotoCaption').textContent = `Foto ${idx + 1} de ${currentModalProperty.gallery.length} — ${photo.caption}`;
+      const gallery = Array.isArray(currentModalProperty.gallery) ? currentModalProperty.gallery : [];
+      if (!gallery.length) return;
+      const total = gallery.length;
+      const normalizedIndex = ((Number(idx) % total) + total) % total;
+      const photo = gallery[normalizedIndex];
+      currentLightboxIndex = normalizedIndex;
+      const caption = String(photo.caption ?? '').trim() || currentModalProperty.title;
+      const img = document.getElementById('activePhotoImg');
+      img.src = photo.src;
+      img.alt = caption;
+      document.getElementById('activePhotoCaption').textContent = `Foto ${normalizedIndex + 1} de ${total} — ${caption}`;
+      const prevBtn = document.getElementById('activePhotoPrev');
+      const nextBtn = document.getElementById('activePhotoNext');
+      if (prevBtn) prevBtn.classList.toggle('hidden', total <= 1);
+      if (nextBtn) nextBtn.classList.toggle('hidden', total <= 1);
       document.getElementById('activePhotoViewer').classList.remove('hidden');
+    }
+
+    function stepActivePhoto(delta) {
+      if (!currentModalProperty) return;
+      const gallery = Array.isArray(currentModalProperty.gallery) ? currentModalProperty.gallery : [];
+      if (gallery.length <= 1) return;
+      showActivePhoto(currentLightboxIndex + delta);
     }
 
     function hideActivePhotoViewer() {
@@ -1727,22 +2087,26 @@
     function populateCatalogDrawer() {
       const poaContainer = document.getElementById('drawerListPoa');
       const floripaContainer = document.getElementById('drawerListFloripa');
+      if (!poaContainer || !floripaContainer) return;
 
       const renderDrawerItem = (p) => `
-        <button onclick="closeCatalogDrawer(); openPropertyModal('${p.id}');" class="w-full text-left p-3 border border-minimal-border hover:border-pool bg-minimal-offwhite/60 hover:bg-white transition-all flex items-center justify-between gap-3">
+        <button onclick="closeCatalogDrawer(); openPropertyModal(${escapeJsArg(p.id)});" class="w-full text-left p-3 border border-minimal-border hover:border-pool bg-minimal-offwhite/60 hover:bg-white transition-all flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <span class="block text-[10px] uppercase tracking-[0.16em] text-pool-secondary font-medium">Cód. ${p.id} • ${p.neighborhood}</span>
-            <span class="block font-serif text-lg text-minimal-ink truncate">${p.title}</span>
+            <span class="block text-[10px] uppercase tracking-[0.16em] text-pool-secondary font-medium">Cód. ${escapeData(p.codigo || p.id)} • ${escapeData(p.neighborhood)}</span>
+            <span class="block font-serif text-lg text-minimal-ink truncate">${escapeData(p.title)}</span>
           </div>
           <div class="text-right flex-shrink-0">
             <span class="block font-serif text-base font-semibold text-minimal-ink">${formatCurrencyBRL(p.price)}</span>
-            <span class="block text-[10px] text-minimal-muted">${p.area}m² • ${p.suites} suítes</span>
+            <span class="block text-[10px] text-minimal-muted">${escapeData(p.area)}m² • ${escapeData(p.suites)} suítes</span>
           </div>
         </button>
       `;
 
-      poaContainer.innerHTML = PROPERTIES.filter(p => p.city === 'Porto Alegre').map(renderDrawerItem).join('');
-      floripaContainer.innerHTML = PROPERTIES.filter(p => p.city === 'Florianópolis').map(renderDrawerItem).join('');
+      const poaList = catalogProperties.filter((p) => p.city === 'Porto Alegre');
+      const floripaList = catalogProperties.filter((p) => p.city === 'Florianópolis');
+      const emptyMarkup = '<p class="text-xs text-minimal-muted py-2">Nenhum imóvel disponível no momento.</p>';
+      poaContainer.innerHTML = poaList.length ? poaList.map(renderDrawerItem).join('') : emptyMarkup;
+      floripaContainer.innerHTML = floripaList.length ? floripaList.map(renderDrawerItem).join('') : emptyMarkup;
     }
 
     function openCatalogDrawer() {
@@ -1757,34 +2121,165 @@
       document.body.style.overflow = '';
     }
 
-    function openPrivateVisitModal(subjectText) {
-      document.getElementById('visitSubjectInput').value = subjectText;
-      document.getElementById('visitSuccessFeedback').classList.add('hidden');
+    /** Extrai o código do imóvel do assunto `Cód. XXXX — ...` (para o lead). */
+    function parseImovelCodigo(subject) {
+      const match = /^C[oó]d\.\s*([^\s—–-]+)/i.exec(String(subject ?? '').trim());
+      return match ? match[1].trim() : '';
+    }
+
+    /** Ativa/desativa o estado "enviando…" de um botão de submit. */
+    function setSubmitBusy(button, busy, idleLabel) {
+      if (!(button instanceof HTMLButtonElement)) return;
+      button.disabled = busy;
+      button.setAttribute('aria-busy', busy ? 'true' : 'false');
+      if (idleLabel) {
+        if (busy) {
+          button.dataset.idleLabel = button.textContent || idleLabel;
+          button.textContent = 'Enviando…';
+        } else {
+          button.textContent = button.dataset.idleLabel || idleLabel;
+        }
+      }
+    }
+
+    function openPrivateVisitModal(subjectText, origem = 'site') {
+      const subjectInput = document.getElementById('visitSubjectInput');
+      const origemInput = document.getElementById('visitOrigemInput');
+      const success = document.getElementById('visitSuccessFeedback');
+      const errorEl = document.getElementById('visitErrorFeedback');
+      const submitBtn = document.getElementById('visitSubmitBtn');
+      if (subjectInput) subjectInput.value = subjectText || '';
+      if (origemInput) origemInput.value = origem || 'site';
+      if (success) success.classList.add('hidden');
+      if (errorEl) errorEl.classList.add('hidden');
+      setSubmitBusy(submitBtn, false, 'Enviar Solicitação');
       document.getElementById('visitModal').classList.remove('hidden');
     }
 
     function openPrivateVisitFromModal() {
       if (!currentModalProperty) return;
-      const subject = `Cód. ${currentModalProperty.id} — ${currentModalProperty.title}`;
+      const code = currentModalProperty.codigo || currentModalProperty.id;
+      const subject = `Cód. ${code} — ${currentModalProperty.title}`;
       closePropertyModal();
-      openPrivateVisitModal(subject);
+      openPrivateVisitModal(subject, 'imovel-modal');
     }
 
     function closePrivateVisitModal() {
       document.getElementById('visitModal').classList.add('hidden');
     }
 
-    function submitPrivateVisit(e) {
+    async function submitPrivateVisit(e) {
       e.preventDefault();
-      document.getElementById('visitSuccessFeedback').classList.remove('hidden');
-      setTimeout(() => {
-        closePrivateVisitModal();
-      }, 2000);
+
+      const hp = document.getElementById('visitHpInput');
+      if (hp && hp.value.trim() !== '') return; // honeypot: bot detectado (silencioso)
+
+      const nameInput = document.getElementById('visitNameInput');
+      const phoneInput = document.getElementById('visitPhoneInput');
+      const subjectInput = document.getElementById('visitSubjectInput');
+      const origemInput = document.getElementById('visitOrigemInput');
+      const submitBtn = document.getElementById('visitSubmitBtn');
+      const success = document.getElementById('visitSuccessFeedback');
+      const errorEl = document.getElementById('visitErrorFeedback');
+
+      const nome = String(nameInput?.value ?? '').trim();
+      const telefone = String(phoneInput?.value ?? '').trim();
+      if (!nome || !telefone) return;
+
+      const assunto = String(subjectInput?.value ?? '').trim();
+      const origem = String(origemInput?.value ?? '').trim() || 'site';
+
+      setSubmitBusy(submitBtn, true, 'Enviar Solicitação');
+      if (success) success.classList.add('hidden');
+      if (errorEl) errorEl.classList.add('hidden');
+
+      try {
+        const { createLead } = await import('/assets/js/leads-service.js');
+        const { error } = await createLead({
+          tipo: 'contato',
+          nome,
+          telefone,
+          assunto,
+          imovel_codigo: origem === 'imovel-modal' ? parseImovelCodigo(assunto) : '',
+          origem,
+          consentimento: true, // legítimo interesse: o usuário pede contato ativamente (D6)
+        });
+
+        if (error) {
+          if (errorEl) {
+            errorEl.textContent = error.message || 'Não foi possível enviar agora. Tente novamente em instantes.';
+            errorEl.classList.remove('hidden');
+          }
+          setSubmitBusy(submitBtn, false, 'Enviar Solicitação');
+          return;
+        }
+
+        if (success) success.classList.remove('hidden');
+        setTimeout(() => closePrivateVisitModal(), 2000);
+      } catch (fallbackError) {
+        if (errorEl) {
+          errorEl.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+          errorEl.classList.remove('hidden');
+        }
+        setSubmitBusy(submitBtn, false, 'Enviar Solicitação');
+      }
     }
 
-    function submitNewsletter(e) {
+    async function submitNewsletter(e) {
       e.preventDefault();
-      document.getElementById('newsletterFeedback').classList.remove('hidden');
+
+      const hp = document.getElementById('newsletterHpInput');
+      if (hp && hp.value.trim() !== '') return; // honeypot: bot detectado (silencioso)
+
+      const nameInput = document.getElementById('newsletterNameInput');
+      const emailInput = document.getElementById('newsletterEmailInput');
+      const phoneInput = document.getElementById('newsletterPhoneInput');
+      const consentInput = document.getElementById('newsletterConsentInput');
+      const submitBtn = document.getElementById('newsletterSubmitBtn');
+      const feedback = document.getElementById('newsletterFeedback');
+      const errorEl = document.getElementById('newsletterError');
+
+      const nome = String(nameInput?.value ?? '').trim();
+      const email = String(emailInput?.value ?? '').trim();
+      const telefone = String(phoneInput?.value ?? '').trim();
+      if (!nome || !email || !telefone) return;
+      if (consentInput && !consentInput.checked) return;
+
+      setSubmitBusy(submitBtn, true, 'Cadastrar-se');
+      if (feedback) feedback.classList.add('hidden');
+      if (errorEl) errorEl.classList.add('hidden');
+
+      try {
+        const { createLead } = await import('/assets/js/leads-service.js');
+        const { error } = await createLead({
+          tipo: 'newsletter',
+          nome,
+          email,
+          telefone,
+          origem: 'newsletter',
+          consentimento: true,
+        });
+
+        if (error) {
+          if (errorEl) {
+            errorEl.textContent = error.message || 'Não foi possível enviar agora. Tente novamente em instantes.';
+            errorEl.classList.remove('hidden');
+          }
+          setSubmitBusy(submitBtn, false, 'Cadastrar-se');
+          return;
+        }
+
+        const form = e.currentTarget instanceof HTMLFormElement ? e.currentTarget : null;
+        if (form) form.reset();
+        if (feedback) feedback.classList.remove('hidden');
+        setSubmitBusy(submitBtn, false, 'Cadastrar-se');
+      } catch (fallbackError) {
+        if (errorEl) {
+          errorEl.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+          errorEl.classList.remove('hidden');
+        }
+        setSubmitBusy(submitBtn, false, 'Cadastrar-se');
+      }
     }
 
     function toggleWaMenu() {
@@ -1816,10 +2311,53 @@
         closeCatalogDrawer();
         closePrivateVisitModal();
       }
+      const viewer = document.getElementById('activePhotoViewer');
+      if (viewer && !viewer.classList.contains('hidden')) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepActivePhoto(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepActivePhoto(1);
+        }
+      }
     });
 
-    renderProperties(PROPERTIES);
+    renderPropertiesSkeleton();
     if (window.lucide) lucide.createIcons();
+  </script>
+
+  <!-- Leitura dinâmica do catálogo público (Supabase) com fallback seguro para PROPERTIES -->
+  <script type="module">
+    import { listPublicImoveis, escapeHtml } from '/assets/js/imoveis-service.js';
+    import { isSupabaseConfigured } from '/assets/js/supabase-client.js';
+
+    const bridge = window.__imoveisPublicBridge;
+    if (bridge) {
+      bridge.setEscapeHtml(escapeHtml);
+
+      const loadSupabaseProperties = async () => {
+        bridge.showLoading();
+        try {
+          const { data, error } = await listPublicImoveis();
+          if (error) {
+            bridge.showError();
+            return;
+          }
+          bridge.setSupabaseData(Array.isArray(data) ? data : []);
+        } catch (error) {
+          bridge.showError();
+        }
+      };
+
+      bridge.setRetryHandler(loadSupabaseProperties);
+
+      if (isSupabaseConfigured()) {
+        loadSupabaseProperties();
+      } else {
+        bridge.loadFallback();
+      }
+    }
   </script>
 </body>
 </html>

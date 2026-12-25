@@ -19,6 +19,7 @@
 - Estado `scrolled`: `rgba(16,169,210,0.96)` + blur + borda `rgba(7,42,54,0.2)`; o foco de teclado usa outline petróleo para permanecer visível.
 - Escopo fechado: CTAs, links, rodapé e `pool-secondary` **não** foram alterados.
 - Sublinhado de hover/focus usa `currentColor`, acompanhando a cor do texto.
+- **Admin (`ADMIN.TOPO`, 23/12/2026):** a barra superior do `/admin` passou a usar **o mesmo gradiente azul da barra do site** (`#14BBDC → #12B8D8 55% → #0E9CC4`, variáveis `--pool-bar-*` em `admin/index.html`), com texto/ícones brancos, hover/ativo em branco translúcido (`rgba(255,255,255,0.16)` / `0.24`) e foco de teclado em petróleo (`#072A36`). O login do painel permanece em Dark Navy + glassmorphism (D5). O logo oficial no header do admin foi ampliado em 23/12/2026 para `h-9` no mobile (36 px) e `sm:h-12` a partir de 640 px (48 px), cabendo na barra `h-16` sem overflow em 375 px.
 
 ## Logomarca (D-01 — 20/11/2026)
 - Arquivo de produção: `assets/img/logo-poa-floripa-imoveis.png` (720×148, PNG com transparência, 41 KB).

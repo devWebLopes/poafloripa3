@@ -1,0 +1,38 @@
+# ---------- Vercel ----------
+.vercel
+
+# ---------- Variáveis de ambiente e segredos ----------
+.env*
+supa.txt
+
+# ---------- Backups / artefatos locais ----------
+bkp_antes_admin.zip
+
+# ---------- Caches e skills locais de agentes ----------
+data/
+skills-lock.json
+
+# ---------- Pastas locais de IDEs / agentes de IA ----------
+.adal/
+.agents/
+.aider-desk/
+.bob/
+.claude/
+.codeartsdoer/
+.codebuddy/
+.codemaker/
+.continue/
+.forge/
+.inferencesh/
+.jazz/
+.kode/
+.lingma/
+.moxby/
+.neovate/
+.terramind/
+.tinycloud/
+.trae/
+
+# ---------- Sistema operacional ----------
+.DS_Store
+Thumbs.db

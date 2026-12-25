@@ -19,7 +19,7 @@ Mapa oficial para nomear cada parte do site em solicitações, planos, documenta
 
 ## Áreas raiz
 
-Ordem de leitura da página e âncoras no `index.html` (também em `plans/plan-007-nomenclatura-partes-site.md`).
+Ordem de leitura da página e âncoras no `index.html` (também em `plans/plan-007-nomenclatura-partes-site.md`). A área `ADMIN` é a única fora do `index.html`: fica em `admin/index.html` e nos módulos `assets/js/admin/**`.
 
 | Código | Nome humano | `data-part` | Âncora no código |
 |---|---|---|---|
@@ -37,6 +37,7 @@ Ordem de leitura da página e âncoras no `index.html` (também em `plans/plan-0
 | `WHATSAPP` | WhatsApp flutuante | `whatsapp` | wrapper fixo `bottom-6 right-6 z-40` |
 | `DADOS` | Base de imóveis e imagens | — | `const IMG_*`, `const PROPERTIES` (JS) |
 | `ESTILO` | Tokens, CSS customizado e efeitos | — | `tailwind.config` e `<style>` no `<head>` |
+| `ADMIN` | Painel administrativo SPA (`/admin`) | `admin` | `admin/index.html`: `<div id="adminApp" data-part="admin">` e `<script type="module" src="/assets/js/admin/router.js">` |
 
 ## Detalhamento por área
 
@@ -101,7 +102,12 @@ Sem subpartes. Contém título, texto e botão "Falar com Especialista" (`onclic
 
 ### `NEWSLETTER` — Receba novidades
 
-Sem subpartes. Formulário com Nome completo, E-mail, Telefone, botão "Cadastrar-se" e `#newsletterFeedback`; JS `submitNewsletter(event)`.
+| Código | Nome humano | Âncora no código |
+|---|---|---|
+| `NEWSLETTER.FORM` | Formulário Nome/E-mail/Telefone + botão "Cadastrar-se" + consentimento LGPD | `<form onsubmit="submitNewsletter(event)">`: `#newsletterNameInput`, `#newsletterEmailInput`, `#newsletterPhoneInput`, `#newsletterConsentInput`, `#newsletterSubmitBtn` |
+| `NEWSLETTER.AVISO` | Mensagens de sucesso/erro | `#newsletterFeedback` (sucesso) e `#newsletterError` (erro) |
+
+JS `submitNewsletter(event)` (async) grava um lead em `public.leads` via `assets/js/leads-service.js` (`createLead`). Honeypot `#newsletterHpInput`.
 
 ### `RODAPE` — Rodapé
 
@@ -136,7 +142,13 @@ Itens das listas são gerados por `populateCatalogDrawer()`; abertura/fechamento
 
 ### `MODAL-ATENDIMENTO` — Solicitar Contato
 
-Sem subpartes. Cabeçalho "Atendimento Personalizado", formulário com `#visitSubjectInput`, `#visitNameInput`, `#visitPhoneInput`, botão "Enviar Solicitação" e `#visitSuccessFeedback`; JS `openPrivateVisitModal()`, `openPrivateVisitFromModal()`, `closePrivateVisitModal()`, `submitPrivateVisit()`.
+| Código | Nome humano | Âncora no código |
+|---|---|---|
+| `MODAL-ATENDIMENTO.FORM` | Formulário Assunto/Nome/Telefone + botão "Enviar Solicitação" | `<form onsubmit="submitPrivateVisit(event)">`: `#visitSubjectInput`, `#visitNameInput`, `#visitPhoneInput`, `#visitSubmitBtn` |
+| `MODAL-ATENDIMENTO.ORIGEM` | Fonte do lead (consultoria, modal de imóvel, rodapé) | `<input type="hidden" id="visitOrigemInput">` preenchido por `openPrivateVisitModal(subjectText, origem)` |
+| `MODAL-ATENDIMENTO.AVISO` | Mensagens de sucesso/erro | `#visitSuccessFeedback` e `#visitErrorFeedback` |
+
+JS `openPrivateVisitModal(subjectText, origem)`, `openPrivateVisitFromModal()` (assume origem `imovel-modal`), `closePrivateVisitModal()`, `submitPrivateVisit(event)` (async, grava lead). Honeypot `#visitHpInput`.
 
 ### `WHATSAPP` — WhatsApp flutuante
 
@@ -152,6 +164,26 @@ Sem `data-part` (bloco JS). Contém:
 - `IMG_PONTE_FLORIPA`, `IMG_POA_GASOMETRO`, `IMG_SOBRADO_POA`, `IMG_COB_FLORIPA`, `IMG_APTO_BC`, `IMG_CHALE_GRAMADO`, `IMG_APTO_ITAPEMA`, `IMG_MANSAO_POA` (base64).
 - Atribuição das imagens do Hero e do Sobre.
 - `const PROPERTIES`: array de imóveis com `id`, `purpose`, `type`, `city`, `state`, `neighborhood`, `title`, `price`, `condo`, `iptu`, `totalArea`, `area`, `bedrooms`, `suites`, `parking`, `createdOrder`, `mainImage`, `gallery`, `description`, `features`.
+
+### `ADMIN` — Painel administrativo (`/admin`)
+
+SPA zero-build em `admin/index.html` servida também em `/admin/login`, `/admin/novo` e `/admin/editar/:id` pelos rewrites de `vercel.json`. O roteador é `assets/js/admin/router.js` (History API, guard de sessão do Supabase Auth); o shell usa `data-part="admin"` em `#adminApp` e `data-part="admin-topo"` na barra superior.
+
+| Código | Nome humano | Âncora no código |
+|---|---|---|
+| `ADMIN` | Shell da SPA e roteamento (`/admin`, `/admin/`, `/admin/login`, `/admin/novo`, `/admin/editar/:id`) | `admin/index.html`: `#adminApp[data-part="admin"]`, `#adminMain`, `#adminView`, `#adminToasts`, `#adminConfirmRoot`, `<script type="module" src="/assets/js/admin/router.js">`; `router.js`: `ROUTES`, `navigate()`, `sanitizeRedirect()` |
+| `ADMIN.TOPO` | Barra superior autenticada (logo, links Imóveis/Novo, link do site, botão Sair) | `admin/index.html`: `<header id="adminTopbar" data-part="admin-topo" hidden>`, `[data-nav="list"]`, `[data-nav="form"]`, `#adminLogoutBtn` |
+| `ADMIN.LOGIN` | Tela de login (Dark Navy + glassmorphism, e-mail/senha, toggle de senha, aviso de configuração) | `assets/js/admin/views/login.js`: `data-part="admin-login"` (~linha 69), `#loginForm`, `#loginEmail`, `#loginPassword`, `#loginPasswordToggle`, `#loginSubmit`, `#loginConfigWarning`, `#loginAlert` |
+| `ADMIN.LISTA` | Listagem administrativa (`/admin`): busca, filtros de status/cidade, contadores, cards, toggle de destaque, troca de status, editar e excluir | `assets/js/admin/views/list.js`: `data-part="admin-lista"` (~linha 86), `#adminListSearch`, `#adminCityFilter`, `[data-list-region]`, `[data-status-filter]`, `cardTemplate()`, `listAdminImoveis()`, `confirmDestructive()`, `deleteImovelWithPhotos()` |
+| `ADMIN.FORM` | Formulário de cadastro/edição em 4 blocos (`/admin/novo` e `/admin/editar/:id`) | `assets/js/admin/views/form.js`: `data-part="admin-form"` (loading ~linha 90, erro ~linha 104, formulário ~linha 136), `formTemplate()`, `mountForm()`, `[data-action="cancel"]` (barra de ações fixa no mobile), `#saveImovelBtn`, `upsertImovel()`, `removeStoragePaths()` |
+| `ADMIN.FORM.IDENTIFICACAO` | Bloco 1 — Identificação (finalidade venda, código, título, slug, tipo) | `form.js`: `<section aria-labelledby="blocoIdentificacao">` |
+| `ADMIN.FORM.LOCALIZACAO` | Bloco 2 — Localização e medidas (cidade/UF automática, bairro, preço, áreas, dorms, suítes, banheiros, vagas) | `form.js`: `<section aria-labelledby="blocoLocalizacao">` |
+| `ADMIN.FORM.DETALHES` | Bloco 3 — Detalhes (descrição, diferenciais em tags, status, destaque) | `form.js`: `<section aria-labelledby="blocoDetalhes">` |
+| `ADMIN.FOTOS` | Bloco 4 — Fotos/uploader: seleção múltipla/drag-and-drop, compressão WebP, progresso, capa (índice `0`), reordenação, legenda e exclusão em 2 tempos (`pendingDeletes`) | `form.js`: `<section aria-labelledby="blocoFotos">`, `#blocoFotos`, `[data-form-photo-count]`, `createImageUploader()`; `assets/js/admin/components/image-uploader.js`: `[data-image-uploader]`, `[data-dropzone]`, `[data-file-input]`, `[data-gallery]`, `[data-photo-card]`, `pendingDeletes`, `getPendingDeletes()`, `clearPendingDeletes()`, `markSaved()` |
+| `ADMIN.LEADS` | Listagem de leads (`/admin/leads`): busca, filtros de tipo/status, cards de contato, troca de status, observações e exclusão | `assets/js/admin/views/leads.js`: `data-part="admin-leads"` (~linha 30), `#adminLeadsSearch`, `[data-tipo-filter]`, `[data-status-filter]`, `cardTemplate()`, `listLeads()`; `assets/js/leads-service.js`: `listLeads`, `patchLeadStatus`, `patchLeadObservacoes`, `deleteLead`; rota `leads` em `router.js` (`ROUTES`, `VIEW_LOADERS`) e link `data-nav="leads"` na `admin/index.html` |
+| `ADMIN.ERRO` | Tela de erro genérica do roteador/view | `assets/js/admin/router.js`: `data-part="admin-erro"` (~linha 432) |
+
+Componentes compartilhados pelo `ADMIN` (sem `data-part`, âncoras por módulo): `assets/js/admin/auth.js` (sessão/login), `assets/js/admin/components/toast.js` (`#adminToasts`), `assets/js/admin/components/confirm-modal.js` (`#adminConfirmRoot`), `assets/js/admin/components/image-uploader.js` e `assets/js/imoveis-service.js` (CRUD Supabase).
 
 ### `ESTILO` — Tokens, CSS customizado e efeitos
 
@@ -171,6 +203,9 @@ grep -n 'data-part="duas-capitais"' index.html
 
 # Subparte por id/seletor/função citada na tabela
 grep -n 'dc-controls\|initDuasCapitais' index.html
+
+# Painel administrativo (admin/index.html + assets/js/admin)
+grep -rn 'data-part="admin' admin/index.html assets/js/admin
 ```
 
 Ao criar uma nova seção, modal, componente ou bloco de dados: adicionar o código neste documento, incluir a âncora no código e, para áreas raiz em HTML, adicionar `data-part="codigo-em-minusculas"`.
