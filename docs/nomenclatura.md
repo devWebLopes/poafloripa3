@@ -47,7 +47,7 @@ Ordem de leitura da página e âncoras no `index.html` (também em `plans/plan-0
 |---|---|---|
 | `TOPO.LOGO` | Logo oficial (link para o início) | `<a>` com `<img src="assets/img/logo-poa-floripa-imoveis.png">` dentro de `#mainHeader` |
 | `TOPO.MENU` | Menu desktop: Página inicial, Imóveis Selecionados, Sobre Nós, Contato | `<nav class="hidden lg:flex">`; link inicial `#navLinkHome` |
-| `TOPO.TELEFONE` | Telefone direto Florianópolis/WhatsApp | `<a href="https://wa.me/5548999990240">` com ícone `phone` |
+| `TOPO.TELEFONE` | Telefone direto Florianópolis/WhatsApp | `<a href="https://wa.me/5548991191004">` com ícone `phone` |
 | `TOPO.MENU-MOBILE` | Botão "Menu" (abre o drawer) | `<button onclick="openCatalogDrawer()">` (classe `lg:hidden`) |
 
 ### `HERO` — Banner principal + busca
@@ -113,8 +113,8 @@ JS `submitNewsletter(event)` (async) grava um lead em `public.leads` via `assets
 
 | Código | Nome humano | Âncora no código |
 |---|---|---|
-| `RODAPE.MARCA` | Logo e frase institucional | primeira coluna (`md:col-span-5`) do `<footer>` |
-| `RODAPE.CONTATO` | Telefones Porto Alegre/Florianópolis e e-mail | segunda coluna (`md:col-span-4`) do `<footer>` |
+| `RODAPE.MARCA` | Logo de rodapé (`logo-poa-floripa-imoveis-rodape.png`) e frase institucional | primeira coluna (`md:col-span-5`) do `<footer>` |
+| `RODAPE.CONTATO` | Telefone Florianópolis, e-mail, endereço e CRECI | segunda coluna (`md:col-span-4`) do `<footer>` |
 | `RODAPE.VEJA-TAMBEM` | Links "Cadastre seu imóvel", "Encomende seu imóvel", "Fale conosco" | terceira coluna (`md:col-span-3`), botões com `openPrivateVisitModal(...)` |
 | `RODAPE.BARRA-FINAL` | Linha final com CRECI e cidades | última `div` do `<footer>` |
 
@@ -155,7 +155,7 @@ JS `openPrivateVisitModal(subjectText, origem)`, `openPrivateVisitFromModal()` (
 | Código | Nome humano | Âncora no código |
 |---|---|---|
 | `WHATSAPP.BOTAO` | Botão redondo flutuante com pulso | `<button onclick="toggleWaMenu()" aria-label="Atendimento via WhatsApp">` (`.wa-official-pulse`) |
-| `WHATSAPP.MENU` | Painel com contatos de Porto Alegre e Florianópolis | `#waFloatingMenu`; JS `toggleWaMenu()` |
+| `WHATSAPP.MENU` | Painel com contato de Florianópolis | `#waFloatingMenu`; JS `toggleWaMenu()` |
 
 ### `DADOS` — Base de imóveis e imagens
 

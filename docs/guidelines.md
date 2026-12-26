@@ -5,7 +5,7 @@
 - Cidades: Porto Alegre e Florianópolis.
 - Tipos: Sobrado, Cobertura, Apartamento, Condomínio.
 - Cada imóvel tem código numérico, 5 fotos (mosaico), preço, condomínio, IPTU, características.
-- Contatos: POA (51) 99999-0149; Floripa (48) 99999-0240; WhatsApp `5548999990240`.
+- Contato: Florianópolis (48) 99119-1004; WhatsApp `5548991191004`.
 
 ## Marca
 - Azul Piscina `#00B4D8` (primário), Azul Oceânico `#007791` (secundário), Petróleo `#072A36`, vermelho da casinha `#D62828` (só no logo).

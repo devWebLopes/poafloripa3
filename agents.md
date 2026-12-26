@@ -11,7 +11,7 @@
 | [docs/](docs/README.md) | Arquitetura, padrões, design system, deploy e nomenclatura das partes |
 | [skills/](skills/README.md) | Habilidades técnicas e regras de negócio |
 | [agents/](agents/README.md) | Agentes especializados e quando acioná-los |
-| [plans/](plans/) | Planos numerados (`plan-NNN-nome.md`); atual: [plan-007](plans/plan-007-nomenclatura-partes-site.md) |
+| [plans/](plans/) | Planos numerados (`plan-NNN-nome.md`); atual: [plan-010](plans/plan-010-telefone-unico-e-rodape-institucional.md) |
 
 ## Regras rígidas
 1. **Sempre** ler este arquivo, `docs/README.md` e `docs/nomenclatura.md` antes de iniciar qualquer tarefa ou modificar código.
