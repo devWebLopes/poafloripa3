@@ -271,10 +271,13 @@ export async function createLead(payload = /** @type {any} */ ({})) {
     const row = buildLeadPayload(payload);
     row.status = 'novo';
 
-    const { data, error } = await client.from(LEADS_TABLE).insert(row).select('*').single();
+    // Gravar SEM `.select()`: `INSERT ... RETURNING` exige uma política de SELECT
+    // no RLS, e `anon` não a possui por segurança (leads são privados — PRD §3.1).
+    // Um INSERT simples não pede a linha de volta, então não esbarra no erro 42501.
+    const { error } = await client.from(LEADS_TABLE).insert(row);
 
     if (error) return fail(error, 'lead-create');
-    return ok(/** @type {Lead} */ (data));
+    return ok(null);
   } catch (error) {
     return fail(error, 'lead-create');
   }
